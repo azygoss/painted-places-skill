@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Painted Places</title>
+<style>html,body{margin:0;height:100%;background:#F1EADB;overflow:hidden}body{display:grid;place-items:center}canvas{display:block;width:min(100vw,100vh);height:min(100vw,100vh);touch-action:none;cursor:none}</style></head>
+<body><canvas id="c"></canvas><script>
+/*SRC*/
+(()=>{const q=new URLSearchParams(location.search),fix=+q.get('size'),c=document.getElementById('c');if(fix)c.style.width=c.style.height=fix+'px';
+const px=()=>fix||Math.max(320,Math.min(1600,Math.round(Math.min(innerWidth,innerHeight)*Math.min(devicePixelRatio||1,2))));
+try{const T0=performance.now(),P=new Painter(c,px(),+q.get('ss')||1),only=q.get('only'),B=PLACES.map((s,i)=>only!==null&&!only.split(',').includes(s.id)?null:P.add(s));
+window.P=P;window.B=B;window.BUILD=performance.now()-T0;
+// pictures as pure functions of time, for films and checks
+window.film=T=>drawFilm(P,B,T);window.show=(id,t,open)=>{const i=PLACES.findIndex(s=>s.id==id);drawPlace(P,B[i],t,open===undefined?null:{open,finger:null,trail:[]})};
+window.READY=true;if(q.has('hold'))return;
+// live: a drag works the place, a tap (or arrow keys) lays the next one over it
+let i=0,prev=-1,t0=performance.now(),tp=0,sw=9,down=null,moved=0,L={open:0,want:0,finger:{x:0,y:0,a:0,press:0},trail:[]};const now=()=>(performance.now()-t0)/1000;
+const next=d=>{prev=i;tp=now();i=(i+d+PLACES.length)%PLACES.length;t0=performance.now();sw=0;L={open:0,want:0,finger:L.finger,trail:[]};};
+const at=e=>{const r=c.getBoundingClientRect();return[(e.clientX-r.left)/r.width*2-1,1-(e.clientY-r.top)/r.height*2]};
+c.onpointerdown=e=>{c.setPointerCapture(e.pointerId);down=at(e);moved=0;L.finger.press=1};c.onpointerup=e=>{if(moved<.03&&sw>=SWEEP)next(1);down=null;L.finger.press=0;L.want=0};
+c.onpointermove=e=>{const[x,y]=at(e);L.finger.x=x;L.finger.y=y;L.finger.a=1;if(down){moved+=Math.hypot(e.movementX,e.movementY)/c.clientWidth;const s=PLACES[i];if(s.path)L.want=nearest(s.path,x,y);const h=s.trailAt&&s.trailAt(x,y);if(h)L.trail.push([h[0],h[1],now(),1])}};c.onpointerleave=()=>{L.finger.a=0};
+addEventListener('keydown',e=>{if(e.key=='ArrowRight'||e.key==' ')next(1);if(e.key=='ArrowLeft')next(-1)});addEventListener('resize',()=>P.resize(px()));
+let last=performance.now();const tick=n=>{const dt=Math.min(.05,(n-last)/1000);last=n;L.open+=(L.want-L.open)*(1-Math.exp(-dt*(L.want>L.open?5:1.6)));P.begin();if(sw<SWEEP&&prev>=0){sw+=dt;P.paint(B[prev],stateOf(PLACES[prev],tp+sw,{open:0,trail:[]}),{mode:2,x:sweepX(sw)+.02});P.paint(B[i],stateOf(PLACES[i],now(),L),{mode:1,x:sweepX(sw)})}else P.paint(B[i],stateOf(PLACES[i],now(),L));P.end(L.finger);requestAnimationFrame(tick)};requestAnimationFrame(tick)}
+catch(e){window.FAIL=String(e.stack||e);console.error(e);document.body.textContent=e.message}})();
+</script></body></html>

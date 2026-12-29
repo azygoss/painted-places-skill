@@ -1,0 +1,19 @@
+meadow|birds singing in a meadow with light wind, 11 seconds
+sea|calm waves on a shore at night, 11 seconds
+rain|rain on an umbrella, 11 seconds
+clock|a clock ticking, 11 seconds
+birds|birds singing in a park, 11 seconds
+cloth|a large cloth unfolding
+burner|a gas flame igniting whoosh
+parrot|a parrot squawk
+creak|a heavy wooden door creaking open slowly
+latch|a wooden cupboard latch click
+chime|a soft harp chime
+bridge|a wooden creak of rope under load
+duck|a duck quacking
+trees|wind in trees, 11 seconds|wind/trees
+sweep|a soft sweep|slide/sweep
+swoosh|a soft cloth whoosh|whoosh/cloth
+bigsplash|a big splash in water|splash/big
+trickle|water lapping, 11 seconds|stream/trickle
+rope|a wooden drawer opening slowly|open/drawer
