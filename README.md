@@ -79,4 +79,8 @@ The look is inspired by short films of painted dioramas made by others. Their pl
 
 The sounds in the film were made with a sound tool from CC0 recordings (public domain). The sound files are not in this repository.
 
+## License
+
+[MIT](LICENSE). Use it, change it and share it, also commercially. Keep the license text with copies of the code.
+
 Made by [Berk](https://github.com/azygoss) with Claude.
