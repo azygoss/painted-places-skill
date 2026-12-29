@@ -85,7 +85,7 @@ Everywhere: `uT` time, `uOpen`, `uP[8]`, `uM[24]`, `uSun`, `uTr[48]`, `uTn`, `no
 
 - `node tools/stills.mjs <folder> <scene|film> <times> [size] [open]`: a scene builds alone in 3 to 5 s, further pictures take under 1.2 s without a graphics card.
 - `node tools/build.mjs [out] [scenes]`; `node tools/film.mjs`; `python3 tools/check.py`; `python3 tools/mix.py`; `tools/encode.sh`.
-- Needs Node, Playwright's Chromium and ffmpeg; Python with numpy for check and mix. `PWPATH`, `CHROME` point to other places, `GPU=1` uses a real card, `TH=3` limits threads, `SS=1.5` finer supersampling.
+- Needs Node, Playwright's Chromium and ffmpeg; Python with numpy for check and mix. `PWPATH`, `CHROME` point to other places, `GPU=1` uses a real card on Linux (macOS and Windows always do), `TH=3` limits threads, `SS=1.5` finer supersampling.
 
 ## Size
 

@@ -22,11 +22,11 @@ Pictures are numbered files and existing ones are skipped. After a repair delete
 
 ## Sound
 
-The references carry quiet sounds of the place and no music: -20 to -27 LUFS over the whole film. Do the same unless the user asks for music.
+The films that inspired this look carry quiet sounds of the place and no music: -20 to -27 LUFS over the whole film. Do the same unless the user asks for music.
 
 - One bed per place (birds, sea, rain, a clock, water), 1 s fades that overlap the sweep.
 - Two to four small sounds for what is seen: the burner, a splash when the whale comes up, latch and hinge, rope. 10 dB or more under what feels normal for effects.
 - A soft cloth swish for the sweep.
 - A thing you have no true sound for stays silent. A wrong sound is worse than none.
 
-`scenes/sound.json` holds beds `[file,start,end,dB]` and hits `[file,time,dB,pan]` in film seconds. `python3 tools/mix.py <sounds> scenes/sound.json out/sound.wav` lays them on the closed loop, so tails run over the join. If the `earshot` command is there, it makes the files: the requests used here are in `scenes/sounds.txt`. Measure loudness with `ffmpeg -i out/sound.wav -af ebur128 -f null -` per place; keep places within about 7 LU of each other.
+`scenes/sound.json` holds beds `[file,start,end,dB]` and hits `[file,time,dB,pan]` in film seconds. `python3 tools/mix.py <sounds> scenes/sound.json out/sound.wav` lays them on the closed loop, so tails run over the join. `scenes/sounds.txt` lists the file names with a description of each sound. Any WAV files with those names work; take recordings you may publish (CC0 is simplest). If the `earshot` command is there, `tools/sounds.sh <folder>` makes them all. Measure loudness with `ffmpeg -i out/sound.wav -af ebur128 -f null -` per place; keep places within about 7 LU of each other.

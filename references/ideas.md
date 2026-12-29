@@ -49,6 +49,6 @@ Order them so that neighbours differ in brightness: a night between two days, an
 
 ## Already done: do not repeat
 
-From the references that started this series: ivy curtain with a blue door; tide that uncovers a causeway to a chapel; clouds over rice terraces; maple leaves on a koi pond; snow melted into a spring stream; water brought to a desert canyon; sunlight turned through a courtyard; wind in a wheat field with a nest. Also done: a tide pool with a seal. In this skill: the five in `scenes/`.
+Ideas from films by others that inspired this look, so leave them to their makers: ivy curtain with a blue door; tide that uncovers a causeway to a chapel; clouds over rice terraces; maple leaves on a koi pond; snow melted into a spring stream; water brought to a desert canyon; sunlight turned through a courtyard; wind in a wheat field with a nest. Also done: a tide pool with a seal. In this skill: the five in `scenes/`.
 
 A variation of a place is still a copy when gesture and secret are the same. Changing maple leaves to cherry petals is not a new idea; a stone lantern whose light calls fireflies out of the moss is.

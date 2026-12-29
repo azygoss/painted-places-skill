@@ -1,6 +1,6 @@
 # The look
 
-Numbers marked (m) were measured on eight reference films of this style and on the finished scenes here.
+Numbers marked (m) were measured on eight short films in this style by others and on the finished scenes here.
 
 ## The picture
 
